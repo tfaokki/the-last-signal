@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #030504;
+  --bg-secondary: #070b08;
+  --bg-panel: #080d0a;
+  --text-primary: #e6e6dc;
+  --text-secondary: #858b83;
+  --text-muted: #525b53;
+  --accent-signal: #5d9b76;
+  --accent-warning: #b89a5c;
+  --accent-critical: #a64a4a;
+  --border-grid: rgba(100, 150, 115, 0.16);
+}
+
+html,
+body {
+  background-color: #030504;
+  color: #e6e6dc;
+  font-family: 'Inter Tight', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom thin archive scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030504;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 150, 115, 0.22);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(93, 155, 118, 0.45);
+}
+
+/* CRT scanline texture */
+.crt-scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.32) 50%
+  );
+  background-size: 100% 3px;
+}
+
+/* Fine film grain via inline SVG turbulence pattern */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+/* Subtle CRT flicker */
+@keyframes crtFlicker {
+  0%, 96%, 100% {
+    opacity: 1;
+  }
+  97% {
+    opacity: 0.94;
+  }
+  98% {
+    opacity: 0.98;
+  }
+  99% {
+    opacity: 0.91;
+  }
+}
+
+.animate-crt-flicker {
+  animation: crtFlicker 9s infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor {
+  animation: cursorBlink 1.05s steps(1) infinite;
+}
+
+@keyframes subtleGlitch {
+  0%, 92%, 100% {
+    transform: translate(0, 0);
+    text-shadow: none;
+  }
+  93% {
+    transform: translate(-1px, 0);
+    text-shadow: 1px 0 rgba(166, 74, 74, 0.45), -1px 0 rgba(93, 155, 118, 0.45);
+  }
+  95% {
+    transform: translate(1px, 0);
+  }
+  97% {
+    transform: translate(0, 0);
+    text-shadow: none;
+  }
+}
+
+.animate-glitch-subtle {
+  animation: subtleGlitch 7s infinite;
+}
+
+/* Custom range input for Signal Alignment */
+input[type='range'].archive-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(100, 150, 115, 0.16);
+  outline: none;
+  border: 1px solid rgba(100, 150, 115, 0.22);
+}
+
+input[type='range'].archive-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 22px;
+  background: #5d9b76;
+  border: 1px solid #e6e6dc;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+input[type='range'].archive-slider::-webkit-slider-thumb:hover {
+  background: #76b891;
+}
+
+input[type='range'].archive-slider::-moz-range-thumb {
+  width: 14px;
+  height: 22px;
+  background: #5d9b76;
+  border: 1px solid #e6e6dc;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-crt-flicker,
+  .animate-glitch-subtle,
+  .animate-pulse {
+    animation: none !important;
+  }
+}
